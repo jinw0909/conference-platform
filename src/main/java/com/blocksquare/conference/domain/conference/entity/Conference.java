@@ -27,4 +27,20 @@ public class Conference {
     @Column(nullable = false)
     private boolean active = true;
 
+    public Conference(String name, String slug, Integer year) {
+        this.name = name;
+        this.slug = slug;
+        this.year = year;
+        this.active = false;
+    }
+
+    public void update(String name, Integer year) {
+        this.name = name;
+        this.year = year;
+    }
+
+    public void changeActive(boolean active) {
+        this.active = active;
+    }
+
 }
