@@ -5,10 +5,13 @@ import com.blocksquare.conference.domain.conference.repository.ConferenceReposit
 import com.blocksquare.conference.domain.speaker.entity.SpeakerApplication;
 import com.blocksquare.conference.domain.speaker.repository.ConferenceSpeakerRepository;
 import com.blocksquare.conference.domain.speaker.repository.SpeakerApplicationRepository;
+import com.blocksquare.conference.domain.verification.enums.ApplicationType;
+import com.blocksquare.conference.domain.verification.event.ApplicationEmailVerificationEvent;
 import com.blocksquare.conference.user.dto.ApplicationResponse;
 import com.blocksquare.conference.user.dto.SpeakerApplicationRequest;
 import com.blocksquare.conference.user.dto.SpeakerResponse;
 import lombok.RequiredArgsConstructor;
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -25,6 +28,8 @@ public class UserSpeakerService {
     private final ConferenceRepository conferenceRepository;
     private final ConferenceSpeakerRepository conferenceSpeakerRepository;
     private final SpeakerApplicationRepository speakerApplicationRepository;
+    private final ApplicationEmailVerificationService verificationService;
+    private final ApplicationEventPublisher eventPublisher;
 
     public List<SpeakerResponse> getSpeakers(Long conferenceId) {
 
@@ -60,14 +65,17 @@ public class UserSpeakerService {
             );
         }
 
-        String socialUrl = request.socialUrl();
+        List<String> socialUrls = request.socialUrls() == null
+                ? List.of()
+                : request.socialUrls().stream()
+                .map(String::trim)
+                .toList();
 
-        if (socialUrl != null) {
-            socialUrl = socialUrl.trim();
-
-            if (socialUrl.isEmpty()) {
-                socialUrl = null;
-            }
+        if (socialUrls.stream().distinct().count() != socialUrls.size()) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "중복된 소셜 미디어 링크가 존재합니다."
+            );
         }
 
         SpeakerApplication application = new SpeakerApplication(
@@ -76,13 +84,29 @@ public class UserSpeakerService {
                 request.companyName().trim(),
                 request.email().trim().toLowerCase(Locale.ROOT),
                 request.phone().trim(),
-                socialUrl,
+                socialUrls,
                 request.presentationContent().trim(),
                 request.privacyAgreed()
         );
 
         SpeakerApplication saved =
                 speakerApplicationRepository.save(application);
+
+        String rawToken = verificationService.issueInitialToken(
+                ApplicationType.SPEAKER,
+                saved.getId()
+        );
+
+        eventPublisher.publishEvent(
+                new ApplicationEmailVerificationEvent(
+                        ApplicationType.SPEAKER,
+                        saved.getId(),
+                        conference.getName(),
+                        saved.getName(),
+                        saved.getEmail(),
+                        rawToken
+                )
+        );
 
         return new ApplicationResponse(
                 saved.getId(),

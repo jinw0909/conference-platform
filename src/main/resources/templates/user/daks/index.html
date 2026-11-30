@@ -1,20 +1,23 @@
 <!doctype html>
 <html lang="ko" xmlns:th="http://www.thymeleaf.org">
 <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <th:block th:replace="~{user/fragments/head :: common-head}">
+    </th:block>
+
     <title>2026 Digital Asset Korea Summit</title>
-    <meta
-            name="description"
-            content="2026 Digital Asset Korea Summit 컨퍼런스 안내 및 티켓 구매 페이지"
-    />
-    <!-- 대표 URL -->
-    <link rel="canonical" href="https://digitalassetkoreasummit.com/" />
 
-    <!-- 사이트명 정보 -->
-    <meta property="og:site_name" content="Digital Asset Korea Summit" />
+    <meta name="description"
+          content="2026 Digital Asset Korea Summit 컨퍼런스 안내 및 티켓 구매 페이지">
 
-    <!-- Google 사이트명 인식을 위한 구조화 데이터 -->
+    <!-- Canonical URL -->
+    <link rel="canonical"
+          href="https://digitalassetkoreasummit.com/">
+
+    <!-- Open Graph -->
+    <meta property="og:site_name"
+          content="Digital Asset Korea Summit">
+
+    <!-- Structured Data -->
     <script type="application/ld+json">
         {
             "@context": "https://schema.org",
@@ -27,30 +30,34 @@
             ]
         }
     </script>
-    <link rel="icon" type="image/x-icon" href="/user/daks/images/favicon/favicon.ico">
-    <link rel="icon" type="image/png" sizes="32x32" href="/user/daks/images/favicon/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="/user/daks/images/favicon/favicon-16x16.png">
-    <link rel="apple-touch-icon" sizes="180x180" href="/user/daks/images/favicon/apple-touch-icon.png">
 
-    <link rel="stylesheet" th:href="@{/user/daks/css/style.css}" />
-    <link rel="stylesheet" th:href="@{/user/common/css/common.css}" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-            href="https://fonts.googleapis.com/css2?family=Michroma&display=swap"
-            rel="stylesheet"
-    />
-    <link
-            rel="stylesheet"
-            as="style"
-            crossorigin
-            href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css"
-    />
-    <link
-            rel="stylesheet"
-            href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
-    />
-    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js" defer></script>
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon"
+          href="/user/daks/images/favicon/favicon.ico">
+
+    <link rel="icon" type="image/png" sizes="32x32"
+          href="/user/daks/images/favicon/favicon-32x32.png">
+
+    <link rel="icon" type="image/png" sizes="16x16"
+          href="/user/daks/images/favicon/favicon-16x16.png">
+
+    <link rel="apple-touch-icon" sizes="180x180"
+          href="/user/daks/images/favicon/apple-touch-icon.png">
+
+    <!-- DAKS CSS -->
+    <link rel="stylesheet"
+          th:href="@{/user/daks/css/style.css}">
+
+    <!-- Common Assets -->
+    <th:block th:replace="~{user/fragments/head :: common-assets}">
+    </th:block>
+
+    <!-- Swiper -->
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"
+            defer></script>
 </head>
 
 <body class="home-page">
@@ -611,7 +618,7 @@
                 <label class="ticket-purchase-privacy">
                     <input
                             type="checkbox"
-                            name="privacy_agreed"
+                            name="privacyAgreed"
                             required
                     />
                     <span>
@@ -943,7 +950,7 @@
                 <label class="application-privacy">
                     <input
                             type="checkbox"
-                            name="privacy_agreed"
+                            name="privacyAgreed"
                             id="application-privacy-agreed"
                             required
                     />
