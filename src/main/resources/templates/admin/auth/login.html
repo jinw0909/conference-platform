@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>관리자 로그인</title>
+</head>
+<body>
+
+<h1>Conference 관리자 로그인</h1>
+
+<p th:if="${param.error}" style="color: red;">
+  이메일 또는 비밀번호를 확인해주세요.
+</p>
+
+<p th:if="${param.logout}">
+  정상적으로 로그아웃되었습니다.
+</p>
+
+<form th:action="@{/admin/login}" method="post">
+
+  <div>
+    <label for="email">이메일</label>
+    <input type="email"
+           id="email"
+           name="email"
+           autocomplete="username"
+           required>
+  </div>
+
+  <div>
+    <label for="password">비밀번호</label>
+    <input type="password"
+           id="password"
+           name="password"
+           autocomplete="current-password"
+           required>
+  </div>
+
+  <button type="submit">로그인</button>
+
+</form>
+
+</body>
+</html>
