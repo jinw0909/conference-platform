@@ -8,4 +8,5 @@ import java.util.Optional;
 public interface ConferenceRepository extends JpaRepository<Conference, Long> {
 
     Optional<Conference> findBySlug(String slug);
+    boolean existsBySlug(String slug);
 }

@@ -34,7 +34,7 @@ public class SecurityConfig {
                     .loginProcessingUrl("/admin/login")
                     .usernameParameter("email")
                     .passwordParameter("password")
-                    .defaultSuccessUrl("/admin/dashboard", true)
+                    .defaultSuccessUrl("/admin/dashboard", false)
                     .failureUrl("/admin/login?error")
                     .permitAll())
             .logout(logout -> logout
