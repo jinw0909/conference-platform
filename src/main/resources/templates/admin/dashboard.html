@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>관리자 대시보드</title>
+</head>
+<body>
+
+<h1>Conference 관리자 대시보드</h1>
+
+<p>
+  로그인 계정:
+  <span th:text="${email}"></span>
+</p>
+
+<form th:action="@{/admin/logout}" method="post">
+  <button type="submit">로그아웃</button>
+</form>
+
+</body>
+</html>
