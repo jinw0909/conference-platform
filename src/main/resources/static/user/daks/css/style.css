@@ -760,7 +760,7 @@ h2 {
     display: flex;
     justify-content: center;
     gap: 24px;
-    display: none;
+    /*display: none;*/
 }
 
 .orange-btn {
@@ -1813,7 +1813,7 @@ html {
     display: flex;
     justify-content: center;
     gap: 18px;
-    display: none;
+    /*display: none;*/
 }
 
 .booth-actions .main-btn,
@@ -2151,6 +2151,64 @@ body {
 .application-field textarea:focus {
     border-color: #12b8d5;
     box-shadow: 0 0 0 2px rgba(18, 184, 213, 0.12);
+}
+
+.application-social-links {
+    display: grid;
+    gap: 10px;
+    min-width: 0;
+}
+
+.application-social-list {
+    display: grid;
+    gap: 10px;
+}
+
+.application-social-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 8px;
+}
+
+.application-social-add,
+.application-social-remove {
+    min-height: 44px;
+    padding: 0 14px;
+    border: 1px solid #28323a;
+    border-radius: 4px;
+    background: #010203;
+    color: #9da8b1;
+    font-family: inherit;
+    font-size: 13px;
+    cursor: pointer;
+    transition:
+            border-color 160ms ease,
+            color 160ms ease;
+}
+
+.application-social-add {
+    width: 100%;
+}
+
+.application-social-add:hover:not(:disabled) {
+    border-color: #12b8d5;
+    color: #12b8d5;
+}
+
+.application-social-remove:hover {
+    border-color: #ff7474;
+    color: #ff7474;
+}
+
+.application-social-add:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.application-social-hint {
+    color: #9da8b1;
+    font-size: 12px;
 }
 
 .application-privacy {
@@ -3139,7 +3197,7 @@ body.modal-open {
 .ticket-purchase-dialog,
 .payment-history-dialog,
 .action-modal-dialog {
-    max-height: calc(100dvh - 24px);
+    max-height: calc(100dvh - 120px);
     margin: auto;
     overflow-x: hidden;
     overflow-y: auto;

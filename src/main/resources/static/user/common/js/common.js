@@ -58,3 +58,40 @@
     venue?.scrollIntoView({ block: 'center', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
   });
 })();
+
+
+// Shared fetch with CSRF protection.
+window.apiFetch = function (url, options = {}) {
+  const method = (options.method || "GET").toUpperCase();
+  const headers = new Headers(options.headers);
+
+  const requestUrl = new URL(url, document.baseURI);
+
+  const requiresCsrf = ![
+    "GET",
+    "HEAD",
+    "OPTIONS",
+    "TRACE"
+  ].includes(method);
+
+  if (requiresCsrf && requestUrl.origin === window.location.origin) {
+    const csrfToken = document.querySelector(
+        'meta[name="_csrf"]'
+    )?.content;
+
+    const csrfHeader = document.querySelector(
+        'meta[name="_csrf_header"]'
+    )?.content;
+
+    if (!csrfToken || !csrfHeader) {
+      throw new Error("CSRF 토큰을 확인할 수 없습니다.");
+    }
+
+    headers.set(csrfHeader, csrfToken);
+  }
+
+  return fetch(url, {
+    ...options,
+    headers
+  });
+};

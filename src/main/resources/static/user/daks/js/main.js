@@ -114,7 +114,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         const PAYMENT_SOCKET_MAX_WAIT_MS = 120000;
 
         const APPLICATION_API_BASE =
-            API_BASE;
+            `${API_ORIGIN}/api/user/conferences/${CONFERENCE_ID}`;
 
         let lockedScrollY = 0;
 
@@ -739,7 +739,7 @@ document.addEventListener("DOMContentLoaded", async () => {
                 formData.get("registration_path") || "",
             ).trim();
             const privacyAgreed =
-                formData.get("privacy_agreed") === "on";
+                formData.get("privacyAgreed") === "on";
 
             if (!name) {
                 showTicketPurchaseError("성명을 입력해 주세요.");
@@ -820,7 +820,7 @@ document.addEventListener("DOMContentLoaded", async () => {
                             country: country || null,
                             activity_type: activityType || null,
                             registration_path: registrationPath || null,
-                            privacy_agreed: privacyAgreed,
+                            privacyAgreed: privacyAgreed,
                         }),
                     },
                 );
@@ -1882,7 +1882,7 @@ document.addEventListener("DOMContentLoaded", async () => {
                 endpoint: `${APPLICATION_API_BASE}/partner-applications`,
                 fields: [
                     {
-                        name: "company_name",
+                        name: "companyName",
                         label: "회사/프로젝트 명",
                         placeholder: "블록체인투데이/2026DKS",
                         required: true,
@@ -1901,13 +1901,13 @@ document.addEventListener("DOMContentLoaded", async () => {
                         required: true,
                     },
                     {
-                        name: "contact_name",
+                        name: "contactName",
                         label: "담당자 성함",
                         placeholder: "홍길동",
                         required: true,
                     },
                     {
-                        name: "operation_plan",
+                        name: "operationPlan",
                         label: "부스 운영 계획 및 전달 사항",
                         placeholder: "내용을 입력해주세요.",
                         textarea: true,
@@ -1930,7 +1930,7 @@ document.addEventListener("DOMContentLoaded", async () => {
                         required: true,
                     },
                     {
-                        name: "company_name",
+                        name: "companyName",
                         label: "회사/프로젝트 명",
                         placeholder: "블록체인투데이/2026DKS",
                         required: true,
@@ -1949,14 +1949,13 @@ document.addEventListener("DOMContentLoaded", async () => {
                         required: true,
                     },
                     {
-                        name: "social_url",
+                        name: "socialUrl",
                         label: "소셜 미디어 링크",
-                        placeholder: "URL 주소를 입력해주세요.",
-                        type: "url",
+                        multiple: true,
                         required: false,
                     },
                     {
-                        name: "presentation_content",
+                        name: "presentationContent",
                         label: "강연 주제 및 내용",
                         placeholder: "내용을 입력해주세요.",
                         textarea: true,
@@ -1966,7 +1965,61 @@ document.addEventListener("DOMContentLoaded", async () => {
             },
         };
 
+        function createSocialUrlRow() {
+            return `
+            <div class="application-social-row">
+                <input
+                    type="url"
+                    name="socialUrls"
+                    placeholder="https://www.facebook.com/username"
+                    aria-label="소셜 미디어 링크"
+                    maxlength="1000"
+                />
+    
+                <button
+                    type="button"
+                    class="application-social-remove"
+                    data-social-url-remove
+                    aria-label="소셜 미디어 링크 삭제"
+                >
+                    삭제
+                </button>
+            </div>
+        `;
+        }
+
         function createApplicationField(field) {
+
+            if (field.multiple) {
+                return `
+                    <div class="application-field">
+                        <span class="application-field-label">
+                            ${field.label}
+                        </span>
+        
+                        <div class="application-social-links">
+                            <div
+                                class="application-social-list"
+                                data-social-url-list
+                            >
+                                ${createSocialUrlRow()}
+                            </div>
+        
+                            <button
+                                type="button"
+                                class="application-social-add"
+                                data-social-url-add
+                            >
+                                + 링크 추가
+                            </button>
+        
+                            <span class="application-social-hint">
+                                최대 5개까지 등록할 수 있습니다.
+                            </span>
+                        </div>
+                    </div>
+                `;
+            }
             const requiredMark = field.required
                 ? '<span class="application-required">*</span>'
                 : "";
@@ -2077,6 +2130,34 @@ document.addEventListener("DOMContentLoaded", async () => {
             }
         });
 
+        applicationFormFields.addEventListener("click", (event) => {
+            const addButton = event.target.closest("[data-social-url-add]");
+            const removeButton = event.target.closest("[data-social-url-remove]");
+
+            if (!addButton && !removeButton) return;
+
+            const wrapper = event.target.closest(".application-social-links");
+            if (!wrapper) return;
+
+            const list = wrapper.querySelector("[data-social-url-list]");
+            const add = wrapper.querySelector("[data-social-url-add]");
+
+            if (addButton && list.children.length < 5) {
+                list.insertAdjacentHTML("beforeend", createSocialUrlRow());
+                list.lastElementChild.querySelector("input").focus();
+            }
+
+            if (removeButton) {
+                removeButton.closest(".application-social-row")?.remove();
+            }
+
+            add.disabled = list.children.length >= 5;
+
+            if (removeButton) {
+                add.focus();
+            }
+        });
+
         applicationForm.addEventListener("submit", async (event) => {
             event.preventDefault();
 
@@ -2087,15 +2168,21 @@ document.addEventListener("DOMContentLoaded", async () => {
 
             const formData = new FormData(applicationForm);
             const payload = Object.fromEntries(formData.entries());
-            payload.privacy_agreed =
-                formData.get("privacy_agreed") === "on";
+            payload.privacyAgreed = formData.get("privacyAgreed") === "on";
+
+            if (currentApplicationType === "speaker") {
+                payload.socialUrls = formData
+                    .getAll("socialUrls")
+                    .map(url => url.trim())
+                    .filter(Boolean);
+            }
 
             applicationFormError.hidden = true;
             applicationSubmit.disabled = true;
             applicationSubmit.textContent = "신청 중...";
 
             try {
-                const response = await fetch(config.endpoint, {
+                const response = await window.apiFetch(config.endpoint, {
                     method: "POST",
                     headers: {
                         Accept: "application/json",
@@ -2107,11 +2194,12 @@ document.addEventListener("DOMContentLoaded", async () => {
                 if (!response.ok) {
                     const errorBody = await response.json().catch(() => null);
 
-                    const message = Array.isArray(errorBody?.detail)
-                        ? errorBody.detail
-                            .map((item) => item.msg)
-                            .filter(Boolean)
-                            .join("\n")
+                    const validationMessages = Object.values(
+                        errorBody?.errors || {}
+                    ).filter(Boolean);
+
+                    const message = validationMessages.length > 0
+                        ? validationMessages.join("\n")
                         : errorBody?.detail || "신청 처리 중 오류가 발생했습니다.";
 
                     throw new Error(message);

@@ -65,14 +65,17 @@ public class UserSpeakerService {
             );
         }
 
-        String socialUrl = request.socialUrl();
+        List<String> socialUrls = request.socialUrls() == null
+                ? List.of()
+                : request.socialUrls().stream()
+                .map(String::trim)
+                .toList();
 
-        if (socialUrl != null) {
-            socialUrl = socialUrl.trim();
-
-            if (socialUrl.isEmpty()) {
-                socialUrl = null;
-            }
+        if (socialUrls.stream().distinct().count() != socialUrls.size()) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "중복된 소셜 미디어 링크가 존재합니다."
+            );
         }
 
         SpeakerApplication application = new SpeakerApplication(
@@ -81,7 +84,7 @@ public class UserSpeakerService {
                 request.companyName().trim(),
                 request.email().trim().toLowerCase(Locale.ROOT),
                 request.phone().trim(),
-                socialUrl,
+                socialUrls,
                 request.presentationContent().trim(),
                 request.privacyAgreed()
         );

@@ -80,7 +80,8 @@ public class ApplicationEmailVerificationListener {
                     "인증 메일 발송 실패: type={}, applicationId={}, errorType={}",
                     event.applicationType(),
                     event.applicationId(),
-                    e.getClass().getSimpleName()
+                    e.getClass().getSimpleName(),
+                    e
             );
         }
     }

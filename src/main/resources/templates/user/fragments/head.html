@@ -1,0 +1,40 @@
+<th:block xmlns:th="http://www.thymeleaf.org">
+
+    <th:block th:fragment="common-head">
+
+        <!-- Common Meta -->
+        <meta charset="UTF-8">
+        <meta name="viewport"
+              content="width=device-width, initial-scale=1.0">
+
+        <!-- CSRF -->
+        <meta name="_csrf" th:content="${_csrf.token}">
+        <meta name="_csrf_header" th:content="${_csrf.headerName}">
+
+    </th:block>
+
+    <th:block th:fragment="common-assets">
+
+        <!-- Common CSS -->
+        <link rel="stylesheet"
+              th:href="@{/user/common/css/common.css}">
+
+        <!-- Google Fonts -->
+        <link rel="preconnect"
+              href="https://fonts.googleapis.com">
+        <link rel="preconnect"
+              href="https://fonts.gstatic.com"
+              crossorigin>
+
+        <!-- Michroma -->
+        <link rel="stylesheet"
+              href="https://fonts.googleapis.com/css2?family=Michroma&amp;display=swap">
+
+        <!-- Pretendard -->
+        <link rel="stylesheet"
+              crossorigin
+              href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+
+    </th:block>
+
+</th:block>

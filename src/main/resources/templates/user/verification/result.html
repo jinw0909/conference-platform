@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <meta name="referrer" content="no-referrer">
+
+    <title>이메일 인증 결과</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 24px;
+            min-height: 100vh;
+            box-sizing: border-box;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: Arial, sans-serif;
+            background: #f4f4f5;
+            color: #18181b;
+        }
+
+        .card {
+            width: 100%;
+            max-width: 420px;
+            box-sizing: border-box;
+            padding: 36px;
+            background: #fff;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+        }
+
+        .success {
+            color: #16a34a;
+        }
+
+        .failure {
+            color: #dc2626;
+        }
+
+        .icon {
+            font-size: 48px;
+            font-weight: bold;
+        }
+
+        h1 {
+            font-size: 26px;
+            margin: 16px 0;
+        }
+
+        p {
+            color: #71717a;
+            line-height: 1.7;
+        }
+    </style>
+</head>
+<body>
+
+<main class="card">
+
+    <div th:if="${success}">
+        <div class="icon success">✓</div>
+
+        <h1>이메일 인증 완료</h1>
+
+        <p th:text="${message}"></p>
+
+        <p>이 페이지를 닫으셔도 됩니다.</p>
+    </div>
+
+    <div th:unless="${success}">
+        <div class="icon failure">!</div>
+
+        <h1>이메일 인증 실패</h1>
+
+        <p th:text="${message}"></p>
+    </div>
+
+</main>
+
+</body>
+</html>

@@ -7,10 +7,14 @@ import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import org.hibernate.annotations.CreationTimestamp;
+import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.annotations.UpdateTimestamp;
+import org.hibernate.type.SqlTypes;
 
 import java.time.Instant;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @Table(name = "speaker_application")
@@ -38,8 +42,9 @@ public class SpeakerApplication {
     @Column(nullable = false, length = 30)
     private String phone;
 
-    @Column(length = 1000)
-    private String socialUrl;
+    @JdbcTypeCode(SqlTypes.JSON)
+    @Column(name = "social_urls", columnDefinition = "json")
+    private List<String> socialUrls = new ArrayList<>();
 
     @Column(nullable = false, columnDefinition = "TEXT")
     private String presentationContent;
@@ -53,11 +58,11 @@ public class SpeakerApplication {
 
     @CreationTimestamp
     @Column(nullable = false, updatable = false)
-    private LocalDateTime createdAt;
+    private Instant createdAt;
 
     @UpdateTimestamp
     @Column(nullable = false)
-    private LocalDateTime updatedAt;
+    private Instant updatedAt;
 
     private Instant emailVerifiedAt;
 
@@ -67,7 +72,7 @@ public class SpeakerApplication {
             String companyName,
             String email,
             String phone,
-            String socialUrl,
+            List<String> socialUrls,
             String presentationContent,
             boolean privacyAgreed
     ) {
@@ -76,7 +81,7 @@ public class SpeakerApplication {
         this.companyName = companyName;
         this.email = email;
         this.phone = phone;
-        this.socialUrl = socialUrl;
+        this.socialUrls = new ArrayList<>(socialUrls);
         this.presentationContent = presentationContent;
         this.privacyAgreed = privacyAgreed;
     }
