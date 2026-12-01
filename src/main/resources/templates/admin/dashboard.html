@@ -1,21 +1,63 @@
 <!DOCTYPE html>
 <html lang="ko" xmlns:th="http://www.thymeleaf.org">
+
 <head>
-  <meta charset="UTF-8">
-  <title>관리자 대시보드</title>
+
+  <th:block th:replace="~{
+        admin/fragments/head :: commonHead('대시보드')
+    }"></th:block>
+
+  <link rel="stylesheet"
+        th:href="@{/admin/css/layout.css}">
+
+  <script defer
+          th:src="@{/admin/js/common.js}"></script>
+
 </head>
+
 <body>
 
-<h1>Conference 관리자 대시보드</h1>
+<header th:replace="~{
+    admin/fragments/header :: header(${email})
+}"></header>
 
-<p>
-  로그인 계정:
-  <span th:text="${email}"></span>
-</p>
+<div class="admin-layout">
 
-<form th:action="@{/admin/logout}" method="post">
-  <button type="submit">로그아웃</button>
-</form>
+  <aside th:replace="~{
+        admin/fragments/sidebar :: sidebar('dashboard')
+    }"></aside>
+
+  <main class="admin-content">
+
+    <div class="admin-breadcrumb">
+      관리자 / 대시보드
+    </div>
+
+    <div class="admin-page-heading">
+
+      <h1>대시보드</h1>
+
+      <p>
+        Conference Platform 관리자 페이지입니다.
+      </p>
+
+    </div>
+
+    <section class="admin-panel">
+
+      <h2>환영합니다.</h2>
+
+      <p>
+        현재 로그인 계정:
+        <strong th:text="${email}"></strong>
+      </p>
+
+    </section>
+
+  </main>
+
+</div>
 
 </body>
+
 </html>

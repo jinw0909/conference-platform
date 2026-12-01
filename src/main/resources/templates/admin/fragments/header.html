@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+
+<header th:fragment="header(email)"
+        class="admin-header">
+
+    <div class="admin-header-left">
+
+        <button type="button"
+                id="admin-menu-toggle"
+                class="admin-menu-toggle"
+                aria-controls="admin-sidebar"
+                aria-expanded="false"
+                aria-label="관리 메뉴 열기">
+            ☰
+        </button>
+
+        <a th:href="@{/admin/dashboard}"
+           class="admin-brand">
+
+            <span class="admin-brand-icon">C</span>
+
+            <span>Conference Platform</span>
+        </a>
+
+    </div>
+
+    <div class="admin-header-right">
+
+        <div class="admin-account">
+            <span class="admin-account-role">관리자</span>
+            <span th:text="${email}"></span>
+        </div>
+
+        <form th:action="@{/admin/logout}"
+              method="post">
+
+            <button type="submit"
+                    class="admin-logout-btn">
+                로그아웃
+            </button>
+
+        </form>
+
+    </div>
+
+</header>
+
+</html>
