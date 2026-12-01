@@ -2,44 +2,109 @@
 <html lang="ko" xmlns:th="http://www.thymeleaf.org">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>관리자 로그인</title>
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+  <title>관리자 로그인 | Conference Platform</title>
+
+  <link rel="stylesheet"
+        th:href="@{/admin/css/common.css}">
+
+  <link rel="stylesheet"
+        th:href="@{/admin/css/login.css}">
+
+  <script defer th:src="@{/admin/js/login.js}"></script>
 </head>
-<body>
 
-<h1>Conference 관리자 로그인</h1>
+<body class="login-page">
 
-<p th:if="${param.error}" style="color: red;">
-  이메일 또는 비밀번호를 확인해주세요.
-</p>
+<main class="login-container">
 
-<p th:if="${param.logout}">
-  정상적으로 로그아웃되었습니다.
-</p>
+  <div class="login-brand">
+    <div class="login-brand-icon">C</div>
 
-<form th:action="@{/admin/login}" method="post">
-
-  <div>
-    <label for="email">이메일</label>
-    <input type="email"
-           id="email"
-           name="email"
-           autocomplete="username"
-           required>
+    <h1>Conference Platform</h1>
+    <p>컨퍼런스 통합 관리 시스템</p>
   </div>
 
-  <div>
-    <label for="password">비밀번호</label>
-    <input type="password"
-           id="password"
-           name="password"
-           autocomplete="current-password"
-           required>
-  </div>
+  <section class="login-card">
 
-  <button type="submit">로그인</button>
+    <div class="login-heading">
+      <h2>관리자 로그인</h2>
+      <p>관리자 계정으로 로그인해주세요.</p>
+    </div>
 
-</form>
+    <div th:if="${param.error != null}"
+         class="admin-alert admin-alert-error"
+         role="alert">
+      이메일 또는 비밀번호를 확인해주세요.
+    </div>
+
+    <div th:if="${param.logout != null}"
+         class="admin-alert admin-alert-success"
+         role="status">
+      정상적으로 로그아웃되었습니다.
+    </div>
+
+    <form th:action="@{/admin/login}"
+          method="post"
+          class="login-form">
+
+      <div class="login-field">
+        <label for="email">이메일</label>
+
+        <input type="email"
+               id="email"
+               name="email"
+               class="admin-input"
+               placeholder="admin@example.com"
+               autocomplete="username"
+               required>
+      </div>
+
+      <div class="login-field">
+        <label for="password">비밀번호</label>
+
+        <div class="password-wrapper">
+
+          <input type="password"
+                 id="password"
+                 name="password"
+                 class="admin-input"
+                 placeholder="비밀번호를 입력해주세요"
+                 autocomplete="current-password"
+                 required>
+
+          <button type="button"
+                  id="password-toggle"
+                  class="password-toggle"
+                  aria-controls="password"
+                  aria-label="비밀번호 표시"
+                  aria-pressed="false">
+            표시
+          </button>
+
+        </div>
+      </div>
+
+      <button type="submit"
+              class="admin-btn admin-btn-primary login-submit">
+        로그인
+      </button>
+
+    </form>
+
+    <div class="login-notice">
+      관리자 전용 시스템입니다.
+    </div>
+
+  </section>
+
+  <footer class="login-footer">
+    &copy; Blocksquare. All rights reserved.
+  </footer>
+
+</main>
 
 </body>
 </html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+
+<aside th:fragment="sidebar(activeMenu)"
+       class="admin-sidebar"
+       id="admin-sidebar">
+
+    <div class="sidebar-group">
+
+        <div class="sidebar-heading">
+            OVERVIEW
+        </div>
+
+        <nav class="sidebar-nav" aria-label="기본 관리">
+
+            <a th:href="@{/admin/dashboard}"
+               th:classappend="${activeMenu == 'dashboard'} ? 'is-active' : ''"
+               th:attr="aria-current=${activeMenu == 'dashboard' ? 'page' : null}"
+               class="sidebar-link">
+                대시보드
+            </a>
+
+        </nav>
+
+    </div>
+
+    <div class="sidebar-group">
+
+        <div class="sidebar-heading">
+            CONFERENCE
+        </div>
+
+        <nav class="sidebar-nav" aria-label="컨퍼런스 관리">
+
+            <span class="sidebar-link is-disabled">
+                컨퍼런스 관리
+            </span>
+
+            <span class="sidebar-link is-disabled">
+                연사 신청 관리
+            </span>
+
+            <span class="sidebar-link is-disabled">
+                등록 연사 관리
+            </span>
+
+            <span class="sidebar-link is-disabled">
+                파트너 신청 관리
+            </span>
+
+            <span class="sidebar-link is-disabled">
+                등록 파트너 관리
+            </span>
+
+        </nav>
+
+    </div>
+
+    <div class="sidebar-group">
+
+        <div class="sidebar-heading">
+            BUSINESS
+        </div>
+
+        <nav class="sidebar-nav" aria-label="운영 관리">
+
+            <span class="sidebar-link is-disabled">
+                티켓 관리
+            </span>
+
+            <span class="sidebar-link is-disabled">
+                결제 관리
+            </span>
+
+            <span class="sidebar-link is-disabled">
+                통계
+            </span>
+
+        </nav>
+
+    </div>
+
+</aside>
+
+</html>

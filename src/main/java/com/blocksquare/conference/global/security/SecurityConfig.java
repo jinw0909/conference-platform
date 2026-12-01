@@ -20,7 +20,11 @@ public class SecurityConfig {
         http
             .authorizeHttpRequests(auth -> auth
                     //관리자페이지는 로그인 필요
-                    .requestMatchers("/admin/login").permitAll()
+                    .requestMatchers(
+                            "/admin/login",
+                            "/admin/css/**",
+                            "/admin/js/**"
+                    ).permitAll()
                     .requestMatchers(
                             "/admin",
                             "/admin/**",
