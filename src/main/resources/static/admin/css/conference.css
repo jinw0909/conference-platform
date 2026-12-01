@@ -1,0 +1,162 @@
+.conference-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.conference-table {
+    width: 100%;
+    border-collapse: collapse;
+    white-space: nowrap;
+}
+
+.conference-table th,
+.conference-table td {
+    padding: 14px 16px;
+    text-align: left;
+    border-bottom: 1px solid var(--admin-border);
+}
+
+.conference-table th {
+    background: var(--admin-bg);
+    color: var(--admin-text-secondary);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.conference-table td {
+    font-size: 14px;
+}
+
+.conference-table tbody tr:hover {
+    background: #f8fafc;
+}
+
+.conference-status {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.conference-status.is-active {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.conference-status.is-inactive {
+    background: #f1f5f9;
+    color: #64748b;
+}
+
+#conference-error {
+    margin-bottom: 16px;
+}
+
+
+/* Toolbar */
+
+.conference-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.conference-toolbar h2 {
+    margin: 0;
+}
+
+/* Secondary Button */
+
+.admin-btn-secondary {
+    background: var(--admin-bg);
+    color: var(--admin-text);
+}
+
+.admin-btn-secondary:hover {
+    background: var(--admin-border);
+}
+
+/* Dialog */
+
+.conference-dialog {
+    width: calc(100% - 32px);
+    max-width: 480px;
+    padding: 28px;
+    border: 1px solid var(--admin-border);
+    border-radius: var(--admin-radius-lg);
+    background: var(--admin-surface);
+    color: var(--admin-text);
+}
+
+.conference-dialog::backdrop {
+    background: rgb(15 23 42 / 50%);
+}
+
+.conference-dialog h2 {
+    margin: 0 0 24px;
+    font-size: 20px;
+}
+
+.conference-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 18px;
+}
+
+.conference-form-group label {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.conference-form-group input:disabled {
+    background: var(--admin-bg);
+    color: var(--admin-text-secondary);
+}
+
+.conference-dialog-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 24px;
+}
+
+#conference-form-error {
+    margin-bottom: 16px;
+}
+
+.conference-edit-btn {
+    padding: 6px 12px;
+    font-size: 12px;
+    border: 1px solid var(--admin-border);
+    border-radius: var(--admin-radius);
+    background: var(--admin-surface);
+}
+
+.conference-active-btn {
+    margin-left: 8px;
+    padding: 6px 12px;
+    font-size: 12px;
+    border: 1px solid transparent;
+    border-radius: var(--admin-radius);
+}
+
+.conference-active-btn.activate {
+    background: #f0fdf4;
+    color: #15803d;
+    border-color: #bbf7d0;
+}
+
+.conference-active-btn.deactivate {
+    background: #fef2f2;
+    color: #dc2626;
+    border-color: #fecaca;
+}
+
+.conference-active-btn:hover {
+    opacity: 0.8;
+}

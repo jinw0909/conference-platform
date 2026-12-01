@@ -32,9 +32,12 @@
 
         <nav class="sidebar-nav" aria-label="컨퍼런스 관리">
 
-            <span class="sidebar-link is-disabled">
+            <a th:href="@{/admin/conferences}"
+               th:classappend="${activeMenu == 'conference'} ? 'is-active' : ''"
+               th:attr="aria-current=${activeMenu == 'conference' ? 'page' : null}"
+               class="sidebar-link">
                 컨퍼런스 관리
-            </span>
+            </a>
 
             <span class="sidebar-link is-disabled">
                 연사 신청 관리

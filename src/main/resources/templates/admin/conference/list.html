@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <th:block th:replace="~{
+        admin/fragments/head :: commonHead('컨퍼런스 관리')
+    }"></th:block>
+
+    <link rel="stylesheet"
+          th:href="@{/admin/css/layout.css}">
+
+    <link rel="stylesheet"
+          th:href="@{/admin/css/conference.css}">
+
+    <script defer th:src="@{/admin/js/common.js}"></script>
+    <script defer th:src="@{/admin/js/conference.js}"></script>
+
+</head>
+
+<body>
+
+<header th:replace="~{
+    admin/fragments/header :: header(${email})
+}"></header>
+
+<div class="admin-layout">
+
+    <aside th:replace="~{
+        admin/fragments/sidebar :: sidebar('conference')
+    }"></aside>
+
+    <main class="admin-content">
+
+        <div class="admin-breadcrumb">
+            관리자 / 컨퍼런스 관리
+        </div>
+
+        <div class="admin-page-heading">
+
+            <h1>컨퍼런스 관리</h1>
+
+            <p>등록된 컨퍼런스 정보 및 운영 상태를 관리합니다.</p>
+
+        </div>
+
+        <section class="admin-panel">
+
+            <div class="conference-toolbar">
+
+                <h2>컨퍼런스 목록</h2>
+
+                <button type="button"
+                        id="conference-create-btn"
+                        class="admin-btn admin-btn-primary">
+                    + 컨퍼런스 등록
+                </button>
+
+            </div>
+
+            <div id="conference-error"
+                 class="admin-alert admin-alert-error"
+                 hidden>
+            </div>
+
+            <div class="conference-table-wrapper">
+
+                <table class="conference-table"
+                       th:data-api-url="@{/api/admin/conferences}">
+
+                    <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>이름</th>
+                        <th>Slug</th>
+                        <th>연도</th>
+                        <th>상태</th>
+                        <th>관리</th>
+                    </tr>
+                    </thead>
+
+                    <tbody id="conference-list">
+                    <tr>
+                        <td colspan="6">불러오는 중...</td>
+                    </tr>
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<dialog id="conference-dialog" class="conference-dialog">
+
+    <form id="conference-form">
+
+        <h2 id="conference-dialog-title">
+            컨퍼런스 등록
+        </h2>
+
+        <div id="conference-form-error"
+             class="admin-alert admin-alert-error"
+             hidden>
+        </div>
+
+        <div class="conference-form-group">
+
+            <label for="conference-name">
+                컨퍼런스 이름
+            </label>
+
+            <input type="text"
+                   id="conference-name"
+                   class="admin-input"
+                   maxlength="200"
+                   required>
+
+        </div>
+
+        <div class="conference-form-group">
+
+            <label for="conference-slug">Slug</label>
+
+            <input type="text"
+                   id="conference-slug"
+                   class="admin-input"
+                   maxlength="100"
+                   pattern="[a-z0-9]+(?:-[a-z0-9]+)*"
+                   required>
+
+            <small class="conference-form-hint">
+                영문 소문자, 숫자, 하이픈(-)만 사용 가능합니다.
+            </small>
+
+        </div>
+
+        <div class="conference-form-group">
+
+            <label for="conference-year">연도</label>
+
+            <input type="number"
+                   id="conference-year"
+                   class="admin-input"
+                   min="1000"
+                   max="9999"
+                   required>
+
+        </div>
+
+        <div class="conference-dialog-actions">
+
+            <button type="button"
+                    id="conference-cancel-btn"
+                    class="admin-btn admin-btn-secondary">
+                취소
+            </button>
+
+            <button type="submit"
+                    id="conference-save-btn"
+                    class="admin-btn admin-btn-primary">
+                등록
+            </button>
+
+        </div>
+
+    </form>
+
+</dialog>
+
+</body>
+
+</html>
