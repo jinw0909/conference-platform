@@ -39,9 +39,12 @@
                 컨퍼런스 관리
             </a>
 
-            <span class="sidebar-link is-disabled">
+            <a th:href="@{/admin/speaker-applications}"
+               th:classappend="${activeMenu == 'speaker-application'} ? 'is-active' : ''"
+               th:attr="aria-current=${activeMenu == 'speaker-application' ? 'page' : null}"
+               class="sidebar-link">
                 연사 신청 관리
-            </span>
+            </a>
 
             <span class="sidebar-link is-disabled">
                 등록 연사 관리

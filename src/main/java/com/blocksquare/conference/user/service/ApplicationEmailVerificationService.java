@@ -78,7 +78,7 @@ public class ApplicationEmailVerificationService {
         String tokenHash = hashToken(rawToken);
 
         ApplicationEmailVerification verification =
-                verificationRepository.findByTokenHash(tokenHash)
+                verificationRepository.findByTokenHashForUpdate(tokenHash)
                         .orElseThrow(() ->
                                 new ResponseStatusException(
                                         HttpStatus.NOT_FOUND,
@@ -122,7 +122,7 @@ public class ApplicationEmailVerificationService {
 
             case SPEAKER -> {
                 var application = speakerApplicationRepository
-                        .findById(verification.getApplicationId())
+                        .findByIdForUpdate(verification.getApplicationId())
                         .orElseThrow(() ->
                                 new ResponseStatusException(
                                         HttpStatus.NOT_FOUND,

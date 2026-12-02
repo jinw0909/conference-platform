@@ -54,4 +54,14 @@ public class ConferenceSpeaker {
     @Column(nullable = false)
     private Instant updatedAt;
 
+    public ConferenceSpeaker(
+            Conference conference,
+            Speaker speaker
+    ) {
+        this.conference = conference;
+        this.speaker = speaker;
+        this.displayOrder = 0;
+        this.published = false;
+    }
+
 }

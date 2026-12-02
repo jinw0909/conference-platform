@@ -47,4 +47,8 @@ public class Speaker {
     @Column(nullable = false)
     private Instant updatedAt;
 
+    public Speaker(String name) {
+        this.name = name;
+    }
+
 }

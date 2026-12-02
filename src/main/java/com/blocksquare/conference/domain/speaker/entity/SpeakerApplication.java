@@ -66,6 +66,10 @@ public class SpeakerApplication {
 
     private Instant emailVerifiedAt;
 
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "conference_speaker_id")
+    private ConferenceSpeaker conferenceSpeaker;
+
     public SpeakerApplication(
             Conference conference,
             String name,
@@ -94,5 +98,16 @@ public class SpeakerApplication {
         if (!isEmailVerified()) {
             this.emailVerifiedAt = now;
         }
+    }
+
+    public void approve(ConferenceSpeaker conferenceSpeaker) {
+
+        this.conferenceSpeaker = conferenceSpeaker;
+        this.status = ApplicationStatus.APPROVED;
+    }
+
+    public void reject() {
+
+        this.status = ApplicationStatus.REJECTED;
     }
 }
