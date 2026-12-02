@@ -6,9 +6,14 @@ import com.blocksquare.conference.admin.dto.AdminSpeakerCandidateResponse;
 import com.blocksquare.conference.admin.dto.SpeakerApplicationApproveRequest;
 import com.blocksquare.conference.admin.service.SpeakerService;
 import com.blocksquare.conference.domain.common.ApplicationStatus;
+import com.blocksquare.conference.global.dto.PageResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springdoc.core.annotations.ParameterObject;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -27,13 +32,16 @@ public class SpeakerController {
     private final SpeakerService speakerService;
 
     @GetMapping
-    public List<AdminSpeakerApplicationSummaryResponse> getApplications(
+    public PageResponse<AdminSpeakerApplicationSummaryResponse> getApplications(
             @PathVariable Long conferenceId,
-            @RequestParam(required = false) ApplicationStatus status
+            @RequestParam(required = false) ApplicationStatus status,
+            @ParameterObject
+            @PageableDefault(size = 20) Pageable pageable
     ) {
         return speakerService.getApplications(
                 conferenceId,
-                status
+                status,
+                PageRequest.of(pageable.getPageNumber(), pageable.getPageSize())
         );
     }
 

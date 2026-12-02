@@ -17,6 +17,9 @@
             th:src="@{/admin/js/common.js}"></script>
 
     <script defer
+            th:src="@{/admin/js/pagination.js}"></script>
+
+    <script defer
             th:src="@{/admin/js/speaker-application.js}"></script>
 
 </head>
@@ -92,7 +95,7 @@
                  hidden>
             </div>
 
-            <div class="application-table-wrapper">
+            <div class="application-table-wrapper admin-drag-scroll">
 
                 <table class="application-table">
 
@@ -119,6 +122,12 @@
                 </table>
 
             </div>
+
+            <nav id="application-pagination"
+                 class="admin-pagination"
+                 aria-label="연사 신청 페이지 이동"
+                 hidden>
+            </nav>
 
         </section>
 

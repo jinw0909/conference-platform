@@ -128,3 +128,76 @@ a {
 .admin-btn-secondary:hover {
     background: var(--admin-border);
 }
+
+/* Pagination */
+
+.admin-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+
+    padding-top: 20px;
+    margin-top: 20px;
+    border-top: 1px solid var(--admin-border);
+}
+
+.admin-pagination-summary {
+    font-size: 13px;
+    color: var(--admin-text-secondary);
+}
+
+.admin-pagination-buttons {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.admin-page-btn {
+    min-width: 34px;
+    height: 34px;
+    padding: 0 8px;
+
+    border: 1px solid var(--admin-border);
+    border-radius: 6px;
+
+    background: var(--admin-surface);
+    color: var(--admin-text);
+
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.admin-page-btn:not(:disabled):hover {
+    background: var(--admin-bg);
+}
+
+.admin-page-btn:disabled {
+    opacity: 0.4;
+    cursor: default;
+}
+
+.admin-page-btn.active {
+    background: var(--admin-primary);
+    border-color: var(--admin-primary);
+    color: #fff;
+    font-weight: 600;
+    opacity: 1;
+}
+
+.admin-page-size {
+    width: auto;
+    min-width: 100px;
+}
+
+.admin-drag-scroll {
+    overflow-x: auto;
+    cursor: grab;
+}
+
+.admin-drag-scroll.is-dragging {
+    cursor: grabbing;
+    user-select: none;
+}
