@@ -12,7 +12,10 @@ import com.blocksquare.conference.domain.speaker.entity.SpeakerApplication;
 import com.blocksquare.conference.domain.speaker.repository.ConferenceSpeakerRepository;
 import com.blocksquare.conference.domain.speaker.repository.SpeakerApplicationRepository;
 import com.blocksquare.conference.domain.speaker.repository.SpeakerRepository;
+import com.blocksquare.conference.global.dto.PageResponse;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -30,9 +33,10 @@ public class SpeakerService {
     private final SpeakerRepository speakerRepository;
     private final ConferenceSpeakerRepository conferenceSpeakerRepository;
 
-    public List<AdminSpeakerApplicationSummaryResponse> getApplications(
+    public PageResponse<AdminSpeakerApplicationSummaryResponse> getApplications(
             Long conferenceId,
-            ApplicationStatus status
+            ApplicationStatus status,
+            Pageable pageable
     ) {
 
         if (!conferenceRepository.existsById(conferenceId)) {
@@ -42,13 +46,14 @@ public class SpeakerService {
             );
         }
 
-        List<SpeakerApplication> applications;
+        Page<SpeakerApplication> applications;
 
         if (status == null) {
 
             applications = speakerApplicationRepository
                     .findAllByConference_IdOrderByCreatedAtDescIdDesc(
-                            conferenceId
+                            conferenceId,
+                            pageable
                     );
 
         } else {
@@ -56,13 +61,16 @@ public class SpeakerService {
             applications = speakerApplicationRepository
                     .findAllByConference_IdAndStatusOrderByCreatedAtDescIdDesc(
                             conferenceId,
-                            status
+                            status,
+                            pageable
                     );
         }
 
-        return applications.stream()
-                .map(AdminSpeakerApplicationSummaryResponse::from)
-                .toList();
+        return PageResponse.from(
+                applications.map(
+                        AdminSpeakerApplicationSummaryResponse::from
+                )
+        );
     }
 
     public AdminSpeakerApplicationDetailResponse getApplication(
@@ -217,15 +225,22 @@ public class SpeakerService {
                 .toList();
     }
 
-    public List<AdminSpeakerApplicationSummaryResponse> getAllApplications(
-            ApplicationStatus status
+    public PageResponse<AdminSpeakerApplicationSummaryResponse> getAllApplications(
+            ApplicationStatus status,
+            Pageable pageable
     ) {
 
-        return speakerApplicationRepository
-                .findAllApplications(status)
-                .stream()
-                .map(AdminSpeakerApplicationSummaryResponse::from)
-                .toList();
+        Page<SpeakerApplication> applications =
+                speakerApplicationRepository.findAllApplications(
+                        status,
+                        pageable
+                );
+
+        return PageResponse.from(
+                applications.map(
+                        AdminSpeakerApplicationSummaryResponse::from
+                )
+        );
     }
 
 

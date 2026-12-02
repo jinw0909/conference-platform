@@ -12,6 +12,9 @@
     const tableBody =
         document.getElementById("application-list");
 
+    const paginationContainer =
+        document.getElementById("application-pagination");
+
     const errorBox =
         document.getElementById("application-error");
 
@@ -83,6 +86,9 @@
         panel.dataset.allApplicationsApiUrl;
 
     let listRequestId = 0;
+
+    let currentPage = 0;
+    let pageSize = 20;
 
     const statuses = {
         PENDING: {
@@ -173,33 +179,70 @@
 
     /* 연사 신청 목록 조회 */
 
-    async function loadApplications() {
+    async function loadApplications(page = currentPage) {
 
         const requestId = ++listRequestId;
 
         const conferenceId = conferenceSelect.value;
         const status = statusSelect.value;
 
-
         errorBox.hidden = true;
+        paginationContainer.hidden = true;
 
         renderMessage("불러오는 중...");
 
-        let url = conferenceId
+        const baseUrl = conferenceId
             ? `${apiUrl}/${conferenceId}/speaker-applications`
             : allApplicationsApiUrl;
 
+        const params = new URLSearchParams();
+
+        params.set("page", String(page));
+        params.set("size", String(pageSize));
+
         if (status) {
-            url += `?status=${encodeURIComponent(status)}`;
+            params.set("status", status);
         }
+
+        const url = `${baseUrl}?${params.toString()}`;
 
         try {
 
-            const applications = await getJson(url);
+            const pageResponse = await getJson(url);
 
             if (requestId !== listRequestId) return;
 
-            renderApplications(applications);
+            // 승인·반려 이후 현재 페이지가 사라진 경우
+            const lastPage = Math.max(
+                0,
+                pageResponse.totalPages - 1
+            );
+
+            if (pageResponse.page > lastPage) {
+
+                return loadApplications(lastPage);
+            }
+
+            currentPage = pageResponse.page;
+            pageSize = pageResponse.size;
+
+            renderApplications(pageResponse.content);
+
+            AdminPagination.render(
+                paginationContainer,
+                pageResponse,
+
+                // 페이지 번호 변경
+                nextPage => {
+                    loadApplications(nextPage);
+                },
+
+                // 페이지당 조회 개수 변경
+                nextSize => {
+                    pageSize = nextSize;
+                    loadApplications(0);
+                }
+            );
 
         } catch (error) {
 
@@ -778,15 +821,13 @@
 
     /* Event */
 
-    conferenceSelect.addEventListener(
-        "change",
-        loadApplications
-    );
+    conferenceSelect.addEventListener("change", () => {
+        loadApplications(0);
+    });
 
-    statusSelect.addEventListener(
-        "change",
-        loadApplications
-    );
+    statusSelect.addEventListener("change", () => {
+        loadApplications(0);
+    });
 
     closeBtn.addEventListener("click", () => {
         dialog.close();
