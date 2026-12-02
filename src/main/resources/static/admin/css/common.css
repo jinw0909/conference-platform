@@ -117,3 +117,14 @@ a {
     color: var(--admin-success);
     border-color: #bbf7d0;
 }
+
+/* Secondary Button */
+
+.admin-btn-secondary {
+    background: var(--admin-bg);
+    color: var(--admin-text);
+}
+
+.admin-btn-secondary:hover {
+    background: var(--admin-border);
+}

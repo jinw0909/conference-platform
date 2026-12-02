@@ -69,16 +69,7 @@
     margin: 0;
 }
 
-/* Secondary Button */
 
-.admin-btn-secondary {
-    background: var(--admin-bg);
-    color: var(--admin-text);
-}
-
-.admin-btn-secondary:hover {
-    background: var(--admin-border);
-}
 
 /* Dialog */
 

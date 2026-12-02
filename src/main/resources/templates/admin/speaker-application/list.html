@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <th:block th:replace="~{
+        admin/fragments/head :: commonHead('연사 신청 관리')
+    }"></th:block>
+
+    <link rel="stylesheet"
+          th:href="@{/admin/css/layout.css}">
+
+    <link rel="stylesheet"
+          th:href="@{/admin/css/speaker-application.css}">
+
+    <script defer
+            th:src="@{/admin/js/common.js}"></script>
+
+    <script defer
+            th:src="@{/admin/js/speaker-application.js}"></script>
+
+</head>
+
+<body>
+
+<header th:replace="~{
+    admin/fragments/header :: header(${email})
+}"></header>
+
+<div class="admin-layout">
+
+    <aside th:replace="~{
+        admin/fragments/sidebar :: sidebar('speaker-application')
+    }"></aside>
+
+    <main class="admin-content">
+
+        <div class="admin-breadcrumb">
+            관리자 / 연사 신청 관리
+        </div>
+
+        <div class="admin-page-heading">
+
+            <h1>연사 신청 관리</h1>
+
+            <p>컨퍼런스별 연사 신청 정보를 관리합니다.</p>
+
+        </div>
+
+        <section class="admin-panel"
+                 id="application-panel"
+                 th:data-api-url="@{/api/admin/conferences}"
+                 th:data-speaker-api-url="@{/api/admin/speakers}"
+                 th:data-all-applications-api-url="@{/api/admin/speaker-applications}">
+
+            <div class="application-filters">
+
+                <div class="application-filter">
+
+                    <label for="conference-select">
+                        컨퍼런스
+                    </label>
+
+                    <select id="conference-select"
+                            class="admin-input">
+                    </select>
+
+                </div>
+
+                <div class="application-filter">
+
+                    <label for="status-select">
+                        신청 상태
+                    </label>
+
+                    <select id="status-select"
+                            class="admin-input">
+
+                        <option value="">전체</option>
+                        <option value="PENDING">승인 대기</option>
+                        <option value="APPROVED">승인</option>
+                        <option value="REJECTED">반려</option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+            <div id="application-error"
+                 class="admin-alert admin-alert-error"
+                 hidden>
+            </div>
+
+            <div class="application-table-wrapper">
+
+                <table class="application-table">
+
+                    <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>컨퍼런스</th>
+                        <th>이름</th>
+                        <th>회사명</th>
+                        <th>이메일</th>
+                        <th>이메일 인증</th>
+                        <th>신청 상태</th>
+                        <th>신청 일시</th>
+                        <th>관리</th>
+                    </tr>
+                    </thead>
+
+                    <tbody id="application-list">
+                    <tr>
+                        <td colspan="9">불러오는 중...</td>
+                    </tr>
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+<dialog id="application-dialog"
+        class="application-dialog"
+        aria-labelledby="application-dialog-title">
+
+    <div class="application-dialog-header">
+
+        <h2 id="application-dialog-title">
+            연사 신청 상세
+        </h2>
+
+        <button type="button"
+                id="application-close-btn"
+                class="application-close-btn"
+                aria-label="닫기">
+            ×
+        </button>
+
+    </div>
+
+    <div id="application-detail-error"
+         class="admin-alert admin-alert-error"
+         hidden>
+    </div>
+
+    <div class="application-dialog-body">
+
+        <div id="application-detail"></div>
+
+        <fieldset id="application-approval"
+                  class="application-approval"
+                  hidden>
+
+            <legend>연사 등록 방식</legend>
+
+            <div id="application-verification-warning"
+                 class="application-warning"
+                 hidden>
+                이메일 미인증 신청입니다.
+                신청자 정보를 확인한 후 승인해주세요.
+            </div>
+
+            <label class="application-radio">
+                <input type="radio"
+                       name="approval-mode"
+                       value="new">
+                신규 연사로 등록
+            </label>
+
+            <label class="application-radio">
+                <input type="radio"
+                       name="approval-mode"
+                       value="existing">
+                기존 연사 재사용
+            </label>
+
+            <div id="existing-speaker-panel" hidden>
+
+                <h4>동일 이메일 기반 추천</h4>
+
+                <div id="speaker-candidates"
+                     class="speaker-candidates">
+                </div>
+
+                <p class="speaker-search-hint">
+                    이메일이 같더라도 반드시 동일인인 것은 아닙니다.
+                </p>
+
+                <h4>기존 연사 이름 검색</h4>
+
+                <div class="speaker-search">
+
+                    <input type="text"
+                           id="speaker-search-input"
+                           class="admin-input"
+                           maxlength="100"
+                           placeholder="연사 이름 입력"
+                           aria-label="연사 이름">
+
+                    <button type="button"
+                            id="speaker-search-btn"
+                            class="admin-btn admin-btn-secondary">
+                        검색
+                    </button>
+
+                </div>
+
+                <div id="speaker-search-results"
+                     class="speaker-candidates">
+                </div>
+
+                <div id="selected-speaker-label"
+                     class="selected-speaker-label">
+                    선택된 연사가 없습니다.
+                </div>
+
+            </div>
+
+        </fieldset>
+
+    </div>
+
+    <div class="application-dialog-actions">
+
+        <button type="button"
+                id="application-cancel-btn"
+                class="admin-btn admin-btn-secondary">
+            닫기
+        </button>
+
+        <button type="button"
+                id="application-reject-btn"
+                class="admin-btn admin-btn-danger"
+                hidden>
+            반려
+        </button>
+
+        <button type="button"
+                id="application-approve-btn"
+                class="admin-btn admin-btn-primary"
+                hidden
+                disabled>
+            승인
+        </button>
+
+    </div>
+
+</dialog>
+</body>
+
+</html>

@@ -33,4 +33,15 @@ public interface ApplicationEmailVerificationRepository extends JpaRepository<Ap
             ApplicationType applicationType,
             Long applicationId
     );
+
+
+    @Lock(LockModeType.PESSIMISTIC_WRITE)
+    @Query("""
+    SELECT v
+    FROM ApplicationEmailVerification v
+    WHERE v.tokenHash = :tokenHash
+    """)
+    Optional<ApplicationEmailVerification> findByTokenHashForUpdate(
+            @Param("tokenHash") String tokenHash
+    );
 }

@@ -6,6 +6,7 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
 import java.util.List;
+import java.util.Optional;
 
 public interface ConferenceSpeakerRepository extends JpaRepository<ConferenceSpeaker, Long> {
     @Query("""
@@ -19,4 +20,10 @@ public interface ConferenceSpeakerRepository extends JpaRepository<ConferenceSpe
     List<ConferenceSpeaker> findPublishedSpeakers(
             @Param("conferenceId") Long conferenceId
     );
+
+    Optional<ConferenceSpeaker> findByConferenceIdAndSpeakerId(
+            Long conferenceId,
+            Long speakerId
+    );
+
 }
